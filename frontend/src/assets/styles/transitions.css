@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  .auth-layout__story,
+  .auth-layout__panel,
+  .app-layout__content {
+    animation: rise-in 220ms ease both;
+  }
+
+  .form-alert--success {
+    animation: rise-in 180ms ease both;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
