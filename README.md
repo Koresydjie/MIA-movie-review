@@ -19,21 +19,16 @@ Only your own review scores are persisted locally; full OMDb catalog data is nev
    docker compose up --build
    ```
 
-3. Run migrations and seed the database (one-time, after the stack is up):
+   That's the whole setup. The backend container applies database migrations and seeds the development users automatically on startup before it accepts requests — no separate `exec` step needed. It's safe to stop and restart the stack (or rebuild it) as many times as you like; both steps are idempotent.
 
-   ```bash
-   docker compose exec backend npx prisma migrate deploy
-   docker compose exec backend npx prisma db seed
-   ```
-
-4. Open the app:
+3. Open the app:
 
    - Frontend: http://localhost:5173
    - Backend health check: http://localhost:4000/api/health
 
-5. Sign in with a seeded demo account (see [Development Demo Users](#development-demo-users)).
+4. Sign in with a seeded demo account (see [Development Demo Users](#development-demo-users)).
 
-Postgres data persists in a named Docker volume across restarts, so step 3 only needs to be repeated if the volume is removed.
+Postgres data persists in a named Docker volume across restarts and rebuilds. To start from a completely empty database, remove the volume first: `docker compose down -v`.
 
 ## Environment Variables
 
